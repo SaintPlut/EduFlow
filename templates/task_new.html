@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mb-3">
+  <a class="link-secondary" href="{{ url_for('project_view', project_id=project['id']) }}">← Назад к проекту</a>
+</div>
+
+<h1 class="h3">Новое задание</h1>
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label">Название задания</label>
+        <input class="form-control" name="title" placeholder="Например: ЛР3 — Разработка прототипа" required />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Описание</label>
+        <textarea class="form-control" name="description" rows="4" placeholder="Что нужно сделать, критерии, ссылки..."></textarea>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Срок (опционально)</label>
+        <input class="form-control" type="date" name="due_date" />
+      </div>
+      <button class="btn btn-primary" type="submit">Создать</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

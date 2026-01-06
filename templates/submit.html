@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mb-3">
+  <a class="link-secondary" href="{{ url_for('project_view', project_id=task['project_id']) }}">← Назад к проекту</a>
+</div>
+
+<h1 class="h3">Сдача задания</h1>
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <div class="mb-3">
+      <div class="text-muted small">Задание</div>
+      <div class="fw-semibold">{{ task['title'] }}</div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+      <div class="mb-3">
+        <label class="form-label">Комментарий (опционально)</label>
+        <textarea class="form-control" name="comment" rows="4" placeholder="Кратко описать, что сделано, что проверить..."></textarea>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Ссылка (опционально)</label>
+        <input class="form-control" name="link_url" placeholder="Например: репозиторий или демо-страница" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Файл (опционально)</label>
+        <input class="form-control" type="file" name="file" />
+        <div class="form-text">Поддерживаются: pdf/doc/docx/zip/png/jpg/txt (до 20 МБ)</div>
+      </div>
+      <button class="btn btn-primary" type="submit">Отправить сдачу</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mb-3">
+  <a class="link-secondary" href="{{ url_for('dashboard') }}">← Назад</a>
+</div>
+
+<h1 class="h3">Новый проект</h1>
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label">Название проекта</label>
+        <input class="form-control" name="name" placeholder="Например: Разработка веб-приложений" required />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Описание</label>
+        <textarea class="form-control" name="description" rows="4" placeholder="Цель, преподаватель, семестр..." ></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">Создать</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

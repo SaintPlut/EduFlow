@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mb-3">
+  <a class="link-secondary" href="{{ url_for('teacher_submissions') }}">← Назад к списку</a>
+</div>
+
+<h1 class="h3">Проверка сдачи</h1>
+<div class="card shadow-sm mb-3">
+  <div class="card-body p-4">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="text-muted small">Проект</div>
+        <div class="fw-semibold">{{ sub['project_name'] }}</div>
+      </div>
+      <div class="col-md-6">
+        <div class="text-muted small">Задание</div>
+        <div class="fw-semibold">{{ sub['task_title'] }}</div>
+      </div>
+      <div class="col-md-6">
+        <div class="text-muted small">Студент</div>
+        <div class="fw-semibold">{{ sub['student'] }}</div>
+      </div>
+      <div class="col-md-6">
+        <div class="text-muted small">Создано</div>
+        <div class="fw-semibold">{{ sub['created_at'] }}</div>
+      </div>
+    </div>
+
+    <hr />
+
+    <div class="mb-2"><span class="text-muted small">Комментарий:</span></div>
+    <div class="p-3 bg-light rounded">{{ sub['comment'] or '—' }}</div>
+
+    <div class="mt-3">
+      <div class="text-muted small">Ссылка:</div>
+      <div>{% if sub['link_url'] %}<a href="{{ sub['link_url'] }}" target="_blank">{{ sub['link_url'] }}</a>{% else %}—{% endif %}</div>
+    </div>
+
+    <div class="mt-3">
+      <div class="text-muted small">Файл:</div>
+      <div>
+          {% if sub['file_path'] %}
+            {% set normalized_path = sub['file_path'].replace('\\', '/') %}
+            <a href="{{ url_for('uploaded_file', relpath=normalized_path) }}">
+            {{ sub['file_name'] }}
+            </a>
+          {% else %}
+            —
+          {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h2 class="h5">Оценка и комментарий преподавателя</h2>
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label">Оценка (0-100, опционально)</label>
+        <input class="form-control" name="grade" value="{{ sub['grade'] or '' }}" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Комментарий</label>
+        <textarea class="form-control" name="feedback" rows="4">{{ sub['feedback'] or '' }}</textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">Сохранить проверку</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

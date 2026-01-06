@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h3 mb-0">Мои проекты</h1>
+    <div class="text-muted small">Создавайте проекты (курсы/дисциплины) и ведите задачи лабораторных работ.</div>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('project_new') }}">+ Новый проект</a>
+</div>
+
+{% if projects %}
+  <div class="row g-3">
+    {% for p in projects %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h2 class="h5 mb-1">{{ p['name'] }}</h2>
+            <div class="text-muted small mb-2">Создан: {{ p['created_at'] }}</div>
+            <p class="mb-3">{{ p['description'] or '—' }}</p>
+            <div class="small text-muted mb-3">Заданий: {{ p['task_count'] }} | Выполнено: {{ p['done_count'] }}</div>
+            <a class="btn btn-outline-primary btn-sm" href="{{ url_for('project_view', project_id=p['id']) }}">Открыть</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="alert alert-info">Пока нет проектов. Нажмите «Новый проект».</div>
+{% endif %}
+{% endblock %}

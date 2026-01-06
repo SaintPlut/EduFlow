@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="h3 mb-3">Проверки (для преподавателя)</h1>
+
+{% if subs %}
+  <div class="card shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-striped align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Проект</th>
+            <th>Задание</th>
+            <th>Студент</th>
+            <th>Статус</th>
+            <th>Создано</th>
+            <th class="text-end">Действия</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in subs %}
+            <tr>
+              <td>{{ s['project_name'] }}</td>
+              <td>{{ s['task_title'] }}</td>
+              <td>{{ s['student'] }}</td>
+              <td>
+                {% if s['status']=='reviewed' %}
+                  <span class="badge text-bg-success">reviewed</span>
+                {% else %}
+                  <span class="badge text-bg-warning">submitted</span>
+                {% endif %}
+              </td>
+              <td class="small">{{ s['created_at'] }}</td>
+              <td class="text-end">
+                <a class="btn btn-outline-primary btn-sm" href="{{ url_for('teacher_review', sub_id=s['id']) }}">Открыть</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% else %}
+  <div class="alert alert-info">Пока нет сдач.</div>
+{% endif %}
+{% endblock %}
